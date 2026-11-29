@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="日常の作業を効率化する無料Webツール集。チーム分け、シャッフル、名前生成など。">
+
+    <title>Utility Tools | herprolog</title>
+
+    <link rel="stylesheet" href="assets/css/common.css">
+    <style>
+        .hero {
+            padding: 35px;
+            background: linear-gradient(120deg, #526fe5, #788ef0);
+            color: white;
+            border-radius: 18px;
+            margin-bottom: 35px;
+        }
+
+        .hero h1 {
+            font-size: clamp(27px, 5vw, 42px);
+            margin: 0 0 10px;
+        }
+
+        .hero p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin: 35px 0 15px;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .tool-item {
+            display: flex;
+            flex-direction: column;
+            background: white;
+            padding: 23px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .tool-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 25px rgba(30,45,75,0.11);
+        }
+
+        .tool-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .tool-item h3 {
+            margin: 0 0 8px;
+            font-size: 19px;
+        }
+
+        .tool-item p {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 0 0 18px;
+        }
+
+        .tool-link {
+            margin-top: auto;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .category-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="page-container">
+
+    <section class="hero">
+        <h1>Utility Tools</h1>
+        <p>
+            日常のちょっとした作業を、もっと簡単に。
+            ブラウザだけで使える便利なツールをまとめています。
+        </p>
+    </section>
+
+    <h2 class="section-title">メンバー・グループ管理</h2>
+
+    <div class="tool-grid">
+
+        <a class="tool-item" href="tools/team-split/">
+            <div class="tool-icon">👥</div>
+            <div class="category-label">GROUP MANAGEMENT</div>
+            <h3>チーム分け</h3>
+            <p>
+                メンバーを複数のチームに自動で振り分けます。
+                リーダー分散や過去の組み合わせの重複回避にも対応。
+            </p>
+            <span class="tool-link">ツールを開く →</span>
+        </a>
+
+    </div>
+
+    <h2 class="section-title">ランダム・生成</h2>
+
+    <div class="tool-grid">
+
+        <a class="tool-item" href="tools/shuffle/">
+            <div class="tool-icon">🔀</div>
+            <div class="category-label">RANDOM</div>
+            <h3>シャッフル</h3>
+            <p>
+                入力した名前や項目をランダムな順番に並び替えます。
+            </p>
+            <span class="tool-link">ツールを開く →</span>
+        </a>
+
+        <a class="tool-item" href="tools/name-generator/">
+            <div class="tool-icon">✍️</div>
+            <div class="category-label">GENERATOR</div>
+            <h3>名前ジェネレーター</h3>
+            <p>
+                現代風・古風・中性的・ファンタジー風の名前を生成します。
+            </p>
+            <span class="tool-link">ツールを開く →</span>
+        </a>
+
+    </div>
+
+    <h2 class="section-title">このサイトについて</h2>
+
+    <div class="tool-card">
+        <p>
+            Utility Toolsは、日常の作業やちょっとした困りごとを
+            解決するためのWebツール集です。
+        </p>
+        <p>
+            すべてのツールは原則としてブラウザ上で動作し、
+            入力したデータを外部サーバーに送信せずに利用できます。
+        </p>
+    </div>
+
+</main>
+
+<script src="assets/js/common.js"></script>
+
+</body>
+</html>
