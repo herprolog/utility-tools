@@ -1,0 +1,172 @@
+.name-app {
+    max-width: 760px;
+}
+
+.generator-card,
+.results-card {
+    padding: 28px;
+}
+
+.generator-card h2 {
+    margin: 0 0 25px;
+    font-size: 20px;
+}
+
+.name-app .form-group {
+    margin-bottom: 20px;
+}
+
+.name-app .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.name-app .form-group select {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: white;
+    color: var(--text);
+    font-size: 15px;
+}
+
+.name-app button {
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+}
+
+.name-app button:hover {
+    opacity: 0.82;
+}
+
+.name-app button:focus-visible {
+    outline: 3px solid rgba(82, 111, 229, 0.3);
+    outline-offset: 2px;
+}
+
+.generate-button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: white;
+}
+
+.generate-button:hover {
+    background: var(--primary-hover);
+}
+
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.results-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+#resultCount {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.name-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.name-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.name-text {
+    font-size: 17px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.copy-button {
+    flex-shrink: 0;
+    padding: 8px 13px;
+    border: none;
+    border-radius: 8px;
+    background: #edf1ff;
+    color: var(--primary);
+}
+
+.empty-message {
+    padding: 30px 10px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 14px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.secondary-button {
+    flex: 1;
+    padding: 13px 8px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-sub);
+    color: var(--text);
+}
+
+.toast {
+    position: fixed;
+    z-index: 1000;
+    bottom: 25px;
+    left: 50%;
+    padding: 12px 22px;
+    border-radius: 30px;
+    background: #252b3a;
+    color: white;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 15px);
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+@media (max-width: 600px) {
+    .generator-card,
+    .results-card {
+        padding: 20px 17px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .name-text {
+        font-size: 15px;
+    }
+}
