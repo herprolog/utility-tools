@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="入力した名前や項目をランダムに並び替える無料シャッフルツールです。">
+    <title>シャッフル | Utility Tools</title>
+
+    <link rel="stylesheet" href="../../assets/css/common.css">
+
+    <style>
+        .tool-page {
+            width: min(760px, 92%);
+            margin: 35px auto 60px;
+        }
+
+        .input-area label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .input-area textarea {
+            width: 100%;
+            min-height: 240px;
+            resize: vertical;
+        }
+
+        .description {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .shuffle-button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .shuffle-button:hover {
+            background: var(--primary-hover);
+        }
+
+        .result-area {
+            margin-top: 25px;
+        }
+
+        .result-area h2 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .result-box {
+            min-height: 100px;
+            padding: 18px;
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .result-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .secondary-button {
+            padding: 10px 16px;
+            background: white;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        @media (max-width: 500px) {
+            .result-actions {
+                flex-direction: column;
+            }
+
+            .secondary-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="tool-page">
+
+    <header class="page-heading">
+        <h1>シャッフル</h1>
+        <p>入力した項目をランダムな順番に並び替えます。</p>
+    </header>
+
+    <section class="tool-card">
+
+        <div class="input-area">
+            <label for="inputItems">並び替えたい項目</label>
+            <textarea
+                id="inputItems"
+                placeholder="田中
+佐藤
+鈴木
+伊藤
+渡辺"
+            ></textarea>
+
+            <p class="description">
+                1行につき1項目を入力してください。空行は無視されます。
+            </p>
+        </div>
+
+        <button id="shuffleButton" class="shuffle-button">
+            シャッフルする
+        </button>
+
+    </section>
+
+    <section class="tool-card result-area">
+
+        <h2>シャッフル結果</h2>
+
+        <div id="result" class="result-box" aria-live="polite">
+            ここに結果が表示されます。
+        </div>
+
+        <div class="result-actions">
+            <button id="copyButton" class="secondary-button">
+                結果をコピー
+            </button>
+
+            <button id="againButton" class="secondary-button">
+                もう一度シャッフル
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+(() => {
+    const input = document.getElementById("inputItems");
+    const result = document.getElementById("result");
+
+    let shuffledItems = [];
+
+    // Fisher-Yatesアルゴリズム
+    function shuffle(array) {
+        const result = [...array];
+
+        for (let i = result.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [result[i], result[j]] = [result[j], result[i]];
+        }
+
+        return result;
+    }
+
+    function getItems() {
+        return input.value
+            .split(/\r?\n/)
+            .map(item => item.trim())
+            .filter(item => item !== "");
+    }
+
+    function executeShuffle() {
+        const items = getItems();
+
+        if (items.length === 0) {
+            result.textContent = "項目を入力してください。";
+            shuffledItems = [];
+            return;
+        }
+
+        shuffledItems = shuffle(items);
+        result.textContent = shuffledItems.join("\n");
+    }
+
+    async function copyResult() {
+        if (shuffledItems.length === 0) {
+            alert("先にシャッフルしてください。");
+            return;
+        }
+
+        try {
+            await navigator.clipboard.writeText(shuffledItems.join("\n"));
+            alert("結果をコピーしました。");
+        } catch {
+            alert("コピーできませんでした。");
+        }
+    }
+
+    document.getElementById("shuffleButton")
+        .addEventListener("click", executeShuffle);
+
+    document.getElementById("againButton")
+        .addEventListener("click", executeShuffle);
+
+    document.getElementById("copyButton")
+        .addEventListener("click", copyResult);
+})();
+</script>
+
+<script src="../../assets/js/common.js"></script>
+
+</body>
+</html>
