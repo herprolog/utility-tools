@@ -1,0 +1,230 @@
+
+:root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-sub: #f8f9fc;
+    --text: #202938;
+    --muted: #718096;
+    --primary: #526fe5;
+    --primary-hover: #405bd0;
+    --border: #e3e8f0;
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(30, 45, 75, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Noto Sans JP",
+        "Yu Gothic",
+        Meiryo,
+        sans-serif !important;
+    line-height: 1.7;
+    text-align: left !important;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(82, 111, 229, 0.25);
+    outline-offset: 2px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 共通ヘッダー */
+
+.site-header {
+    width: 100%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+    width: min(1100px, 92%);
+    margin: auto;
+    padding: 18px 0;
+}
+
+.site-logo {
+    color: var(--text);
+    font-size: 21px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+}
+
+.site-logo span {
+    color: var(--primary);
+}
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.site-nav a {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 8px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+    background: #edf1ff;
+    color: var(--primary);
+}
+
+/* ページ共通 */
+
+.page-container {
+    width: min(1000px, 92%);
+    margin: 35px auto 60px;
+}
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    margin: 0;
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 800;
+}
+
+.page-heading p {
+    margin: 8px 0 0;
+    color: var(--muted);
+}
+
+/* 共通カード */
+
+.tool-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+/* 共通ボタン */
+
+button {
+    border-radius: 9px;
+}
+
+.primary-button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    font-weight: 700;
+}
+
+.primary-button:hover {
+    background: var(--primary-hover);
+}
+
+/* 入力欄 */
+
+input,
+textarea,
+select {
+    max-width: 100%;
+}
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 13px;
+    background: white;
+    color: var(--text);
+}
+
+textarea {
+    line-height: 1.7;
+}
+
+label {
+    color: var(--text);
+}
+
+/* 共通フッター */
+
+.site-footer {
+    padding: 25px 15px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+}
+
+@media (max-width: 600px) {
+    .header-inner {
+        padding: 15px 0;
+    }
+
+    .page-container {
+        margin-top: 22px;
+    }
+
+    .tool-card {
+        padding: 17px;
+    }
+
+    .site-nav {
+        gap: 4px;
+    }
+
+    .site-nav a {
+        padding: 7px 9px;
+        font-size: 13px;
+    }
+
+    .input-section {
+        flex-wrap: wrap !important;
+    }
+
+    .container {
+        min-width: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
