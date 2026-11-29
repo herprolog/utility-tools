@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="現代風・古風・中性的・ファンタジー風の名前をランダムに生成する無料ツールです。">
+    <title>名前ジェネレーター | Utility Tools</title>
+
+    <link rel="stylesheet" href="../../assets/css/common.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="name-app page-container">
+
+    <header class="page-heading">
+        <h1>名前ジェネレーター</h1>
+        <p>あなたの物語やキャラクターに、新しい名前を。</p>
+    </header>
+
+    <section class="tool-card generator-card">
+
+        <h2>名前を生成する</h2>
+
+        <div class="form-group">
+            <label for="style">名前の雰囲気</label>
+            <select id="style">
+                <option value="modern">現代風</option>
+                <option value="traditional">古風</option>
+                <option value="neutral">中性的</option>
+                <option value="fantasy">ファンタジー風</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="count">生成する人数</label>
+            <select id="count">
+                <option value="1">1人</option>
+                <option value="5" selected>5人</option>
+                <option value="10">10人</option>
+            </select>
+        </div>
+
+        <button id="generateButton" class="generate-button">
+            名前を生成する
+        </button>
+
+    </section>
+
+    <section class="tool-card results-card">
+
+        <div class="results-header">
+            <h2>生成された名前</h2>
+            <span id="resultCount">0人</span>
+        </div>
+
+        <ul id="nameList" class="name-list">
+            <li class="empty-message">
+                ここに生成された名前が表示されます。
+            </li>
+        </ul>
+
+        <div class="actions">
+            <button id="copyAllButton" class="secondary-button">
+                すべてコピー
+            </button>
+
+            <button id="csvButton" class="secondary-button">
+                CSVで保存
+            </button>
+        </div>
+
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+</main>
+
+<script src="script.js"></script>
+<script src="../../assets/js/common.js"></script>
+
+</body>
+</html>
