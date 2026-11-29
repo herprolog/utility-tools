@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="メンバーをランダムにチーム分けする無料ツール。リーダー分散や過去の組み合わせの重複回避に対応しています。">
+    <title>チーム分け | Utility Tools</title>
+
+    <link rel="stylesheet" href="../../assets/css/common.css">
+
+    <style>
+        .tool-page {
+            width: min(1000px, 92%);
+            margin: 35px auto 60px;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .input-block label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .input-block textarea {
+            display: block;
+            width: 100%;
+            min-height: 190px;
+            resize: vertical;
+        }
+
+        .hint {
+            padding: 16px 18px;
+            margin: 20px 0;
+            background: #edf1ff;
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .hint ul {
+            margin: 8px 0 0;
+            padding-left: 22px;
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .settings-grid label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .settings-grid select {
+            width: 100%;
+        }
+
+        .checkbox-setting {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 22px;
+        }
+
+        .checkbox-setting label {
+            margin: 0;
+        }
+
+        .execute-button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .execute-button:hover {
+            background: var(--primary-hover);
+        }
+
+        .result-heading {
+            margin: 35px 0 15px;
+        }
+
+        .result-pattern {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+        }
+
+        .result-pattern h3 {
+            margin: 0 0 15px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .team-box {
+            padding: 15px;
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .team-title {
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .member {
+            padding: 4px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .leader {
+            color: #c24178;
+            font-weight: 700;
+        }
+
+        .result-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 15px;
+        }
+
+        .secondary-button {
+            padding: 9px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--text);
+        }
+
+        .empty-result {
+            padding: 25px;
+            color: var(--muted);
+            text-align: center;
+            background: white;
+            border: 1px dashed var(--border);
+            border-radius: 10px;
+        }
+
+        @media (max-width: 650px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .settings-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="tool-page">
+
+    <header class="page-heading">
+        <h1>チーム分け</h1>
+        <p>メンバーをランダムに振り分けます。リーダーの分散や、過去の組み合わせの重複回避にも対応しています。</p>
+    </header>
+
+    <section class="tool-card">
+
+        <h2>メンバーの入力</h2>
+
+        <div class="input-grid">
+
+            <div class="input-block">
+                <label for="memberInput">参加メンバー</label>
+                <textarea id="memberInput" placeholder="田中*
+佐藤
+鈴木*
+伊藤
+渡辺
+山本"></textarea>
+                <p class="caption">1行につき1人入力してください。</p>
+            </div>
+
+            <div class="input-block">
+                <label for="teamNameInput">チーム名</label>
+                <textarea id="teamNameInput" placeholder="Aチーム
+Bチーム
+Cチーム
+Dチーム"></textarea>
+                <p class="caption">空欄の場合は自動でチーム名を設定します。</p>
+            </div>
+
+        </div>
+
+        <div class="hint">
+            <strong>入力方法</strong>
+            <ul>
+                <li>名前の末尾に「*」を付けるとリーダーとして扱います。</li>
+                <li>チーム名は改行区切りで指定できます。</li>
+                <li>チーム名の数がチーム数になります。</li>
+                <li>同じ名前を複数回入力すると別人として扱われます。</li>
+            </ul>
+        </div>
+
+    </section>
+
+    <section class="tool-card">
+
+        <h2>分け方の設定</h2>
+
+        <div class="settings-grid">
+
+            <div>
+                <label for="teamCount">チーム数</label>
+                <select id="teamCount">
+                    <option value="2">2チーム</option>
+                    <option value="3">3チーム</option>
+                    <option value="4" selected>4チーム</option>
+                    <option value="5">5チーム</option>
+                    <option value="6">6チーム</option>
+                    <option value="7">7チーム</option>
+                    <option value="8">8チーム</option>
+                    <option value="9">9チーム</option>
+                    <option value="10">10チーム</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="patternCount">生成するパターン数</label>
+                <select id="patternCount">
+                    <option value="1">1パターン</option>
+                    <option value="2">2パターン</option>
+                    <option value="3" selected>3パターン</option>
+                    <option value="4">4パターン</option>
+                    <option value="5">5パターン</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="attemptCount">探索回数</label>
+                <select id="attemptCount">
+                    <option value="20">20回</option>
+                    <option value="50" selected>50回</option>
+                    <option value="100">100回</option>
+                    <option value="300">300回</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="checkbox-setting">
+            <input type="checkbox" id="avoidRepeat" checked>
+            <label for="avoidRepeat">過去の組み合わせの重複をできるだけ避ける</label>
+        </div>
+
+        <button class="execute-button" id="executeButton">
+            チーム分けを実行
+        </button>
+
+        <p id="statusMessage" class="caption" aria-live="polite"></p>
+
+    </section>
+
+    <section>
+        <h2 class="result-heading">分け方の結果</h2>
+        <div id="resultArea">
+            <div class="empty-result">
+                メンバーを入力して「チーム分けを実行」を押してください。
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script>
+(() => {
+    const memberInput = document.getElementById("memberInput");
+    const teamNameInput = document.getElementById("teamNameInput");
+    const teamCount = document.getElementById("teamCount");
+    const patternCount = document.getElementById("patternCount");
+    const attemptCount = document.getElementById("attemptCount");
+    const avoidRepeat = document.getElementById("avoidRepeat");
+    const resultArea = document.getElementById("resultArea");
+    const statusMessage = document.getElementById("statusMessage");
+
+    let history = new Map();
+
+    function shuffle(array) {
+        const result = [...array];
+
+        for (let i = result.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [result[i], result[j]] = [result[j], result[i]];
+        }
+
+        return result;
+    }
+
+    function parseMembers() {
+        return memberInput.value
+            .split(/\r?\n/)
+            .map((name, index) => ({
+                id: index,
+                name: name.trim().replace(/\*+$/, "").trim(),
+                leader: /\*$/.test(name.trim())
+            }))
+            .filter(member => member.name !== "");
+    }
+
+    function parseTeamNames() {
+        const names = teamNameInput.value
+            .split(/\r?\n/)
+            .map(name => name.trim())
+            .filter(Boolean);
+
+        if (names.length > 0) {
+            return names;
+        }
+
+        const count = Number(teamCount.value);
+
+        return Array.from(
+            { length: count },
+            (_, i) => `チーム${i + 1}`
+        );
+    }
+
+    function pairKey(a, b) {
+        return [a.id, b.id].sort((x, y) => x - y).join(":");
+    }
+
+    function createTeams(members, count) {
+        const teams = Array.from({ length: count }, () => []);
+        const leaders = shuffle(members.filter(member => member.leader));
+        const others = shuffle(members.filter(member => !member.leader));
+
+        // リーダーを先に配置する。
+        // 各チームに1人ずつ配置し、人数の偏りも抑える。
+        leaders.forEach((leader, index) => {
+            teams[index % count].push(leader);
+        });
+
+        // 一般メンバーは人数の少ないチームに優先して配置する。
+        others.forEach(member => {
+            const minSize = Math.min(...teams.map(team => team.length));
+            const candidates = teams
+                .map((team, index) => ({ team, index }))
+                .filter(item => item.team.length === minSize);
+
+            const selected = candidates[
+                Math.floor(Math.random() * candidates.length)
+            ];
+
+            teams[selected.index].push(member);
+        });
+
+        return teams;
+    }
+
+    function calculatePenalty(teams) {
+        let penalty = 0;
+
+        teams.forEach(team => {
+            for (let i = 0; i < team.length; i++) {
+                for (let j = i + 1; j < team.length; j++) {
+                    const key = pairKey(team[i], team[j]);
+                    penalty += history.get(key) || 0;
+                }
+            }
+        });
+
+        // チーム人数の偏りも評価する。
+        const sizes = teams.map(team => team.length);
+        const max = Math.max(...sizes);
+        const min = Math.min(...sizes);
+
+        penalty += (max - min) * 100;
+
+        return penalty;
+    }
+
+    function rememberTeams(teams) {
+        teams.forEach(team => {
+            for (let i = 0; i < team.length; i++) {
+                for (let j = i + 1; j < team.length; j++) {
+                    const key = pairKey(team[i], team[j]);
+                    history.set(key, (history.get(key) || 0) + 1);
+                }
+            }
+        });
+    }
+
+    function createBestTeams(members, count, attempts) {
+        let bestTeams = null;
+        let bestScore = Infinity;
+
+        for (let i = 0; i < attempts; i++) {
+            const teams = createTeams(members, count);
+            const score = calculatePenalty(teams);
+
+            if (score < bestScore) {
+                bestScore = score;
+                bestTeams = teams;
+            }
+
+            if (score === 0) {
+                break;
+            }
+        }
+
+        return bestTeams;
+    }
+
+    function renderResults(results, names) {
+        resultArea.replaceChildren();
+
+        results.forEach((teams, patternIndex) => {
+            const section = document.createElement("section");
+            section.className = "result-pattern";
+
+            const heading = document.createElement("h3");
+            heading.textContent = `第${patternIndex + 1}パターン`;
+            section.appendChild(heading);
+
+            const grid = document.createElement("div");
+            grid.className = "team-grid";
+
+            teams.forEach((team, teamIndex) => {
+                const box = document.createElement("div");
+                box.className = "team-box";
+
+                const title = document.createElement("div");
+                title.className = "team-title";
+                title.textContent = names[teamIndex] || `チーム${teamIndex + 1}`;
+
+                box.appendChild(title);
+
+                team.forEach(member => {
+                    const item = document.createElement("div");
+                    item.className = member.leader ? "member leader" : "member";
+                    item.textContent = member.name + (member.leader ? " ★" : "");
+                    box.appendChild(item);
+                });
+
+                grid.appendChild(box);
+            });
+
+            section.appendChild(grid);
+
+            const actions = document.createElement("div");
+            actions.className = "result-actions";
+
+            const copyButton = document.createElement("button");
+            copyButton.className = "secondary-button";
+            copyButton.textContent = "このパターンをコピー";
+
+            copyButton.addEventListener("click", () => {
+                const text = teams.map((team, index) => {
+                    const membersText = team
+                        .map(member => member.name + (member.leader ? " ★" : ""))
+                        .join("\n");
+
+                    return `${names[index] || `チーム${index + 1}`}\n${membersText}`;
+                }).join("\n\n");
+
+                copyText(text);
+            });
+
+            actions.appendChild(copyButton);
+            section.appendChild(actions);
+            resultArea.appendChild(section);
+        });
+    }
+
+    async function copyText(text) {
+        try {
+            await navigator.clipboard.writeText(text);
+            statusMessage.textContent = "コピーしました。";
+        } catch {
+            statusMessage.textContent = "コピーできませんでした。ブラウザの権限を確認してください。";
+        }
+    }
+
+    function execute() {
+        const members = parseMembers();
+        const names = parseTeamNames();
+        const count = names.length;
+        const patterns = Number(patternCount.value);
+        const attempts = Number(attemptCount.value);
+
+        if (members.length === 0) {
+            alert("メンバーを入力してください。");
+            return;
+        }
+
+        if (members.length < count) {
+            alert("メンバー数がチーム数より少なくなっています。");
+            return;
+        }
+
+        if (members.length < count * 1) {
+            alert("チーム数を確認してください。");
+            return;
+        }
+
+        if (avoidRepeat.checked) {
+            history = new Map();
+        } else {
+            history = new Map();
+        }
+
+        const results = [];
+
+        for (let i = 0; i < patterns; i++) {
+            const teams = createBestTeams(
+                members,
+                count,
+                avoidRepeat.checked ? attempts : 1
+            );
+
+            results.push(teams);
+
+            if (avoidRepeat.checked) {
+                rememberTeams(teams);
+            }
+        }
+
+        renderResults(results, names);
+        statusMessage.textContent =
+            `${members.length}人を${count}チームに分けました。`;
+    }
+
+    teamCount.addEventListener("change", () => {
+        const count = Number(teamCount.value);
+        teamNameInput.value = Array.from(
+            { length: count },
+            (_, i) => `チーム${i + 1}`
+        ).join("\n");
+    });
+
+    document.getElementById("executeButton")
+        .addEventListener("click", execute);
+
+    teamNameInput.value = ["チーム1", "チーム2", "チーム3", "チーム4"].join("\n");
+})();
+</script>
+
+<script src="../../assets/js/common.js"></script>
+
+</body>
+</html>
